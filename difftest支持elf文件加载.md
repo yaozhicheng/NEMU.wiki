@@ -36,7 +36,7 @@ COMPILE_C = \
 MAKELIB = ar crs $@
 ...
 ```
-然后make重新编译 softfloat.a
+然后make clean && make重新编译 softfloat.a
 
 ### 3. 替换difftest并编译
 ```

@@ -51,3 +51,28 @@ make emu EMU_THREADS=8 CONFIG_USE_SPARSEMM=1 -j20              # CONFIG_USE_SPAR
 ```
 ./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../NEMU/build/riscv64-nemu-interpreter-so
 ```
+
+
+### 5. 用spike作为参考模型
+
+下载修改后的 spike 并进行编译
+```
+cd xs-env
+git clone https://github.com/yaozhicheng/riscv-isa-sim.git
+cd riscv-isa-sim/difftest
+make make CONFIG_USE_SPARSEMM=1    # 使用参数 CONFIG_USE_SPARSEMM=1 开启 sparse ram
+ls build/riscv64-spike-so          # 查看编译结果
+```
+
+在difftest侧，需要启用 CONFIG_USE_SPARSEMM=1 和 REF=spike，开启sparse ram 和spike接口
+```
+cd xs-env
+cd XiangShan
+rm build/emu* -rf
+make emu EMU_THREADS=8 REF=spike CONFIG_USE_SPARSEMM=1 -j20
+```
+
+编译完成执行测试
+```
+./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../riscv-isa-sim/build/build/riscv64-spike-so
+```

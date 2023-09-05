@@ -74,7 +74,7 @@ rm build/emu* -rf
 make emu EMU_THREADS=8 REF=spike CONFIG_USE_SPARSEMM=1 -j20
 ```
 
-编译完成执行测试
+编译完成执行测试（请提前确定对应的elf文件存在）
 ```
 ./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../riscv-isa-sim/difftest/build/riscv64-spike-so
 ```

@@ -60,7 +60,7 @@ make emu EMU_THREADS=8 CONFIG_USE_SPARSEMM=1 -j20              # CONFIG_USE_SPAR
 cd xs-env
 git clone https://github.com/yaozhicheng/riscv-isa-sim.git
 cd riscv-isa-sim/difftest
-make CONFIG_USE_SPARSEMM=1    # 使用参数 CONFIG_USE_SPARSEMM=1 开启 sparse ram
+make CONFIG_USE_SPARSEMM=1         # 使用参数 CONFIG_USE_SPARSEMM=1 开启 sparse ram
 ls build/riscv64-spike-so          # 查看编译结果
 ```
 
@@ -74,7 +74,7 @@ make emu EMU_THREADS=8 REF=spike CONFIG_USE_SPARSEMM=1 -j20
 
 编译完成执行测试
 ```
-./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../riscv-isa-sim/build/build/riscv64-spike-so
+./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../riscv-isa-sim/difftest/build/riscv64-spike-so
 ```
 
 **注**： spike和nemu在现实上不一致，所以diff时会出现不一致的地方。例如csr寄存器的默认值等。

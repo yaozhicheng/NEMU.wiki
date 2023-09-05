@@ -11,6 +11,8 @@ git clone https://github.com/Siudya/Nanhu-V3.git
 mv Nanhu-V3 XiangShan
 ```
 
+**注**：先根据xs-env配置，保证能正常编译emu后，再进行后继步骤。
+
 ### 2. 替换并编译NEMU（elf）
 ```
 cd xs-env

@@ -53,7 +53,7 @@ make emu EMU_THREADS=8 CONFIG_USE_SPARSEMM=1 -j20              # CONFIG_USE_SPAR
 ```
 ./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../NEMU/build/riscv64-nemu-interpreter-so
 ```
-
+**注**：请提前确定对应的elf文件存在
 
 ### 5. 用spike作为参考模型
 

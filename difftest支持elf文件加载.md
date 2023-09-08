@@ -79,10 +79,12 @@ make emu EMU_THREADS=8 REF=spike CONFIG_USE_SPARSEMM=1 -j20
 ./build/emu -b 0 -e 0 -i ./ready-to-run/amtest-riscv64-xs.elf --diff ../riscv-isa-sim/difftest/build/riscv64-spike-so
 ```
 
+### 6.最新版本spike支持
 如果需要使用最新版本spike，请使用以下仓库
 ```
 git clone -b nanhu-v3 https://github.com/Siudya/riscv-isa-sim.git      # 采用nanhu-v3分支的spike
 git clone -b nanhu-v3 https://github.com/Siudya/difftest.git           # 采用nanhu-v3分支的difftest 
 ```
+对于该版本difftest，编译时需要指定DIFF_PROXY， DIFF_PROXY=SpikeProxy （默认） 或者 DIFF_PROXY=NemuProxy
 
 **注**： spike和nemu在现实上不一致，所以diff时会出现不一致的地方。例如csr寄存器的默认值等。

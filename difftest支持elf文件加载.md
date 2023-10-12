@@ -87,4 +87,17 @@ git clone -b nanhu-v3 https://github.com/Siudya/difftest.git           # 采用n
 ```
 对于该版本difftest，编译时需要指定DIFF_PROXY， DIFF_PROXY=SpikeProxy （默认） 或者 DIFF_PROXY=NemuProxy
 
+### 7. 硬编码
+```
+cat /NEMU/include/common.h
+cat /config/config.h
+
+...
+#ifndef CONFIG_USE_SPARSEMM
+#define CONFIG_USE_SPARSEMM 1
+#endif
+...
+
+```
+
 **注**： spike和nemu在现实上不一致，所以diff时会出现不一致的地方。例如csr寄存器的默认值等。
